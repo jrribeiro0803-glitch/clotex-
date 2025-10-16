@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Simulador • iPhone</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #111b21;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+
+  .iphone-frame {
+    width: 400px;
+    height: 800px;
+    border-radius: 60px;
+    background: #000;
+    padding: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    border-radius: 50px;
+    background-color: #0b141a;
+    overflow: hidden;
+  }
+
+  .notch {
+    height: 30px;
+    background: linear-gradient(180deg,#075e54,#0a7a61);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.06em;
+  }
+
+  .header {
+    background-color: #202c33;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header img { width: 35px; height: 35px; border-radius: 50%; }
+  .header span { font-weight: bold; font-size: 18px; color:#fff; }
+
+  .chat-list {
+    flex: 1;
+    overflow-y: auto;
+  }
+  .chat {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+    transition: background 0.12s, transform 0.12s;
+  }
+  .chat:hover { background-color: #2a3942; transform: translateY(-2px); }
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+  }
+  .chat-info { flex: 1; overflow: hidden; }
+  .chat-info .name { font-weight: bold; color: #e9edef; text-transform: capitalize; }
+  .chat-info .preview { color: #8696a0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .time { font-size: 12px; color: #8696a0; white-space: nowrap; display:flex; align-items:center; gap:5px; }
+  .unread {
+    background-color: #00a884;
+    color: white;
+    font-size: 12px;
+    border-radius: 50%;
+    padding: 4px 6px;
+  }
+
+  .chat-list::-webkit-scrollbar {width:6px;}
+  .chat-list::-webkit-scrollbar-thumb {background: rgba(0,0,0,0.2); border-radius:3px;}
+</style>
+</head>
+<body>
+
+<div class="iphone-frame">
+  <div class="container">
+    <div class="notch">CLOTEX • MENSAGENS</div>
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      <span>WhatsApp</span>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+  </div>
+</div>
+
+<script>
+/* AVATARES (os que você aprovou) */
+const femaleAvatars = [
+  "https://i.pinimg.com/736x/c2/c8/ca/c2c8ca1f45def25335ebba5b0f530bd1.jpg",
+  "https://i.pinimg.com/736x/14/32/ed/1432edeaf612f33d6e95de8a4afe29ac.jpg",
+  "https://i.pinimg.com/736x/1f/d2/4b/1fd24bccd9d72bbbe19a3fae04b93008.jpg",
+  "https://i.pinimg.com/564x/f7/81/95/f781958a97054aee0784f704bef4cb9f.jpg",
+  "https://fatoregional.com.br/wp-content/uploads/2019/10/WhatsApp-Image-2019-10-22-at-11.42.14.jpeg",
+  "https://i.pinimg.com/736x/c0/59/94/c059948696dd083dab81ae48489506c0.jpg",
+  "https://conteudo.imguol.com.br/c/bol/fotos/2e/2016/04/03/3abr2016---gil-jung-postou-em-sua-conta-no-instagram-fotos-em-que-aparece-sensualizando-de-lingerie-em-um-dos-registros-a-gata-esta-de-costas-de-calcinha-fio-dental-e-empinando-o-bumbum-em-outra-1459731541413_300x420.jpg",
+  "https://ic.pics.livejournal.com/beautifulwomen3/73427464/33777/33777_original.jpg",
+  "https://2ffe549a2a436f4df3cd-362003326ea88e9f5f814d5159294c14.ssl.cf1.rackcdn.com/PostImagem/42615/projeto-misteriosas-por-que-algumas-mulheres-fazem-ensaio-sem-mostrar-a-face_o1ffisce1ualbi3j1nkhpbeqmsi.jpg"
+];
+
+/* CONVERSAS (mantive ordem e textos conforme pediu) */
+const chats = [
+  { id:'f1', name:'Ana clara', avatar:femaleAvatars[0], time:'21:03', preview:'oi lindo, chego às 21:30, você vem?', unread:2 },
+  { id:'f2', name:'Beatriz', avatar:femaleAvatars[1], time:'20:50', preview:'amei ontem ♥️ vamos marcar de novo?', unread:1 },
+  { id:'f3', name:'Camila', avatar:femaleAvatars[2], time:'19:45', preview:'olha só meu look 😈🌶️', unread:0 },
+
+  // contatos apenas número (novas)
+  { id:'n1', name:'+55 21 99876-5544', avatar:femaleAvatars[6], time:'18:30', preview:'Olá! Fico R$ 400,00 por encontro 😏', unread:0 },
+  { id:'n2', name:'+55 11 99877-2233', avatar:femaleAvatars[7], time:'18:15', preview:'Quarto incluso, faço de tudo até fetiches 😉', unread:0 },
+  { id:'n3', name:'+55 31 99712-3344', avatar:femaleAvatars[8], time:'17:50', preview:'Enviei algumas fotos minhas, dá uma olhada 😘', unread:0 },
+
+  { id:'f4', name:'+55 71 99834-2277', avatar:femaleAvatars[3], time:'18:20', preview:'manda uma foto sua aí', unread:0 },
+  { id:'f5', name:'+55 11 98451-3322', avatar:femaleAvatars[4], time:'17:10', preview:'hahaha morri com esse vídeo 🎥', unread:1 },
+  { id:'f6', name:'+55 21 99888-7766', avatar:femaleAvatars[5], time:'16:45', preview:'oi amor ❤️ não vi sua mensagem', unread:0 },
+  { id:'g1', name:'Baba dos amigos ⚽', avatar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnQwccgIF4yHcHmTMq77CBYVM5kCzTic7p8w&s', time:'22:01', preview:'jo: já fechou pra domingo? 🗓️', unread:3 },
+  { id:'g2', name:'Resenha 🍻', avatar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdTFWuKnGMnbZJagheBbqLuAKBRZ4TI90Pzw&s', time:'21:45', preview:'foto do rolê ontem 🖼️', unread:0 },
+  { id:'g3', name:'Vagas de emprego 📢', avatar:'https://cidadeembudasartes.sp.gov.br/wp-content/uploads/2021/11/vagas-1.jpg', time:'08:12', preview:'vaga: estagiário (envie cv) 📄', unread:5 },
+  { id:'m1', name:'João', avatar:'https://picsum.photos/id/1022/200', time:'15:30', preview:'blz, te ligo mais tarde', unread:0 }
+];
+
+/* renderiza todas as conversas */
+const chatList = document.getElementById("chatList");
+chats.forEach(c => {
+  const el = document.createElement("div");
+  el.className = "chat";
+  el.innerHTML = `
+    <img class="avatar" src="${c.avatar}" alt="${c.name}">
+    <div class="chat-info">
+      <div class="name">${c.name}</div>
+      <div class="preview">${c.preview}</div>
+    </div>
+    <div class="time">
+      ${c.time}
+      ${c.unread > 0 ? `<span class="unread">${c.unread}</span>` : ""}
+    </div>
+  `;
+  /* Ao clicar em qualquer conversa: redireciona para offer.html */
+  el.addEventListener('click', ()=> {
+    window.location.href = 'offer.html';
+  });
+  chatList.appendChild(el);
+});
+</script>
+</body>
+</html>

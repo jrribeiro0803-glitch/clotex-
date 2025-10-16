@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tenha Acesso Completo às Conversas</title>
+<style>
+  :root {
+    --accent:#00a884;
+    --accent-hover:#019874;
+    --bg:#0f1416;
+    --text:#fff;
+    --text-secondary:#cfe7e3;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background: linear-gradient(180deg,#071018,#0b1315);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+  }
+
+  .card{
+    width: 420px;
+    background: linear-gradient(180deg,#0d1415,#071012);
+    border-radius:20px;
+    padding:30px 25px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.7);
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  h1{
+    font-size:24px;
+    margin-bottom:15px;
+    font-weight:700;
+    line-height:1.2;
+    color:#fff;
+  }
+
+  p.lead{
+    font-size:16px;
+    color: var(--text-secondary);
+    margin-bottom:20px;
+    line-height:1.5;
+  }
+
+  p.detail{
+    font-size:15px;
+    color: #b2d1cb;
+    margin-bottom:25px;
+    line-height:1.4;
+  }
+
+  .cta{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    align-items:center;
+  }
+
+  .btn{
+    padding:16px 25px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    transition:all 0.2s ease;
+  }
+
+  /* Botão principal com animação de pulso */
+  .btn-primary{
+    background: var(--accent);
+    color:#fff;
+    width:100%;
+    max-width:320px;
+    box-shadow:0 10px 25px rgba(0,168,132,0.3);
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,168,132,0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 15px 30px rgba(0,168,132,0.4); }
+    100% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,168,132,0.3); }
+  }
+
+  .btn-primary:hover{
+    background: var(--accent-hover);
+    transform: scale(1.1);
+  }
+
+  .btn-secondary{
+    background: transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color: var(--text-secondary);
+    width: 150px;
+  }
+
+  .small{
+    font-size:13px;
+    color:#9fb4b0;
+    margin-top:20px;
+  }
+
+  .note{
+    font-size:13px;
+    color:#aebfbc;
+    margin-top:10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" role="main" aria-labelledby="t">
+  <h1 id="t">🔥 Quer ter acesso completo às conversas?</h1>
+  
+  <p class="lead">
+    Descubra tudo que está acontecendo nas conversas! Não perca nenhuma mensagem, áudio, foto ou vídeo.  
+    Tenha acesso completo agora mesmo e veja exatamente como se fosse o seu WhatsApp, com todas as conversas reais.
+  </p>
+
+  <p class="detail">
+    Mais de 1000 mensagens, fotos, áudios e grupos estão disponíveis. Não espere mais, aproveite a oportunidade e seja um dos primeiros a acessar tudo por apenas <strong>R$ 29,90</strong>.  
+    Conteúdos inéditos, atuais e cheios de detalhes que você não verá em nenhum outro lugar!
+  </p>
+
+  <div class="cta">
+    <button class="btn btn-primary" id="buyBtn">
+      <span style="font-size:20px;">🔓 Quero ter acesso a tudo</span><br>
+      <span style="font-size:14px; font-weight:400; display:inline-block; margin-right:4px;">por apenas</span>
+      <span style="font-size:22px; font-weight:bold;">R$ 29,90</span>
+    </button>
+    <button class="btn btn-secondary" id="backBtn">Voltar</button>
+  </div>
+
+  <p class="small">Pagamento seguro — cartão, pix ou boleto (simulação)</p>
+  <p class="note">Ao clicar em "Quero ter acesso a tudo", você será direcionado para o checkout (simulação). Substitua pelo seu gateway real quando necessário.</p>
+</div>
+
+<script>
+document.getElementById('backBtn').addEventListener('click', ()=> {
+  window.location.href = 'index.html';
+});
+document.getElementById('buyBtn').addEventListener('click', ()=> {
+  const ok = confirm('Confirmar compra por R$ 29,90 e liberar acesso completo? (simulação)');
+  if(ok){
+    alert('Compra simulada concluída. Agora abriríamos as conversas completas (simulação).');
+    // Aqui você pode redirecionar para "complete.html" com todas as conversas
+    // window.location.href = 'complete.html';
+  }
+});
+</script>
+
+</body>
+</html>
